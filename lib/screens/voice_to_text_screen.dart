@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:speech_to_text/speech_to_text.dart';
 
 class VoiceToTextScreen extends StatefulWidget {
@@ -24,14 +24,17 @@ class _VoiceToTextScreenState extends State<VoiceToTextScreen> {
   Future<void> _initSpeech() async {
     _speechEnabled = await _speechToText.initialize(
       onStatus: (status) {
+        if (!mounted) return;
         if (status == 'done' || status == 'notListening') {
           setState(() => _isListening = false);
         }
       },
       onError: (error) {
+        if (!mounted) return;
         setState(() => _isListening = false);
       },
     );
+    if (!mounted) return;
     setState(() {});
   }
 
@@ -40,18 +43,26 @@ class _VoiceToTextScreenState extends State<VoiceToTextScreen> {
 
     if (_isListening) {
       await _speechToText.stop();
+      if (!mounted) return;
       setState(() => _isListening = false);
     } else {
       setState(() => _isListening = true);
       await _speechToText.listen(
-        localeId: 'vi_VN', // Nhận diện tiếng Việt
+        listenOptions: SpeechListenOptions(localeId: 'vi_VN'),
         onResult: (result) {
+          if (!mounted) return;
           setState(() {
             _recognizedText = result.recognizedWords;
           });
         },
       );
     }
+  }
+
+  @override
+  void dispose() {
+    _speechToText.cancel();
+    super.dispose();
   }
 
   @override

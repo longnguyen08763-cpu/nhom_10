@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "437524344390",
+    "project_id": "nhom10-face-auth",
+    "storage_bucket": "nhom10-face-auth.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:437524344390:android:2fb79be55d1dc134866447",
+        "android_client_info": {
+          "package_name": "com.example.nhom_10"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCtzujnTjX6a9_vgHBsJD21vlr8cwQXHIU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,9 +1,14 @@
-import 'package:flutter/material.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:material_ui/material_ui.dart';
 
+import 'face_auth/face_register_screen.dart';
+import 'face_auth/face_scan_screen.dart';
 import 'screens/text_recognition_screen.dart';
 import 'screens/voice_to_text_screen.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp();
   runApp(const Nhom10App());
 }
 
@@ -38,29 +43,45 @@ class HomeMenuScreen extends StatelessWidget {
         ),
         centerTitle: true,
       ),
-      body: Padding(
+      body: ListView(
         padding: const EdgeInsets.all(16),
-        child: Column(
-          children: [
-            _buildMenuCard(
-              context: context,
-              title: 'Quét văn bản (OCR)',
-              subtitle: 'Chụp ảnh hoặc chọn ảnh để trích xuất chữ',
-              icon: Icons.document_scanner_rounded,
-              color: const Color(0xFF1A73E8),
-              page: const TextRecognitionScreen(),
-            ),
-            const SizedBox(height: 14),
-            _buildMenuCard(
-              context: context,
-              title: 'Giọng nói thành văn bản',
-              subtitle: 'Nói tiếng Việt để tự động gõ ra chữ',
-              icon: Icons.mic_rounded,
-              color: const Color(0xFFEA4335),
-              page: const VoiceToTextScreen(),
-            ),
-          ],
-        ),
+        children: [
+          _buildMenuCard(
+            context: context,
+            title: 'Đăng ký khuôn mặt (Server)',
+            subtitle: 'Chụp mặt & lưu hồ sơ cá nhân lên Cloud',
+            icon: Icons.person_add_alt_1_rounded,
+            color: const Color(0xFF0F9D58),
+            page: const FaceRegisterScreen(),
+          ),
+          const SizedBox(height: 12),
+          _buildMenuCard(
+            context: context,
+            title: 'Quét xác thực khuôn mặt',
+            subtitle: 'Nhận diện khuôn mặt online & hiển thị thông tin',
+            icon: Icons.face_unlock_rounded,
+            color: const Color(0xFFEA4335),
+            page: const FaceScanScreen(),
+          ),
+          const SizedBox(height: 12),
+          _buildMenuCard(
+            context: context,
+            title: 'Quét văn bản (OCR)',
+            subtitle: 'Trích xuất chữ từ hình ảnh bằng Google ML Kit',
+            icon: Icons.document_scanner_rounded,
+            color: const Color(0xFF1A73E8),
+            page: const TextRecognitionScreen(),
+          ),
+          const SizedBox(height: 12),
+          _buildMenuCard(
+            context: context,
+            title: 'Giọng nói thành văn bản',
+            subtitle: 'Nói tiếng Việt để tự động gõ ra chữ',
+            icon: Icons.mic_rounded,
+            color: const Color(0xFF9334E6),
+            page: const VoiceToTextScreen(),
+          ),
+        ],
       ),
     );
   }

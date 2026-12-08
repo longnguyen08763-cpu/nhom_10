@@ -74,6 +74,7 @@ class _TextRecognitionScreenState extends State<TextRecognitionScreen> {
       if (pickedFile == null) return;
 
       final imageSize = await _getImageSize(pickedFile.path);
+      if (!mounted) return;
       setState(() {
         _imagePath = pickedFile.path;
         _imageSize = imageSize;
@@ -118,7 +119,16 @@ class _TextRecognitionScreenState extends State<TextRecognitionScreen> {
   }
 
   Future<void> _changeScript(TextRecognitionScript script) async {
-    await _recognitionService.setScript(script);
+    try {
+      await _recognitionService.setScript(script);
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _isProcessing = false;
+        _errorMessage = 'Không thể chuyển bộ ký tự nhận diện: $e';
+      });
+      return;
+    }
     if (!mounted) return;
     setState(() {});
 

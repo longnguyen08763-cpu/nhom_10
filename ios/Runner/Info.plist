@@ -31,9 +31,9 @@
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSCameraUsageDescription</key>
-	<string>Ứng dụng cần quyền truy cập camera để chụp ảnh nhận diện văn bản.</string>
+	<string>Ứng dụng cần quyền truy cập camera để quét khuôn mặt và nhận diện văn bản.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Ứng dụng cần quyền truy cập thư viện ảnh để chọn ảnh nhận diện văn bản.</string>
+	<string>Ứng dụng cần quyền truy cập thư viện ảnh để chọn ảnh khuôn mặt và văn bản.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>
