@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:image_picker/image_picker.dart';
 
@@ -24,11 +25,33 @@ class _FaceScanScreenState extends State<FaceScanScreen> {
   String? _statusMessage;
 
   Future<void> _scanFace(ImageSource source) async {
-    final picked = await _picker.pickImage(
-      source: source,
-      preferredCameraDevice: CameraDevice.front,
-      imageQuality: 85,
-    );
+    final XFile? picked;
+    try {
+      picked = await _picker.pickImage(
+        source: source,
+        preferredCameraDevice: CameraDevice.front,
+        maxWidth: 1600,
+        maxHeight: 1600,
+        imageQuality: 85,
+      );
+    } on PlatformException catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _isScanning = false;
+        _matchedUser = null;
+        _statusMessage =
+            'Không thể truy cập ${source == ImageSource.camera ? 'camera' : 'thư viện ảnh'}: ${e.message ?? e.code}';
+      });
+      return;
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _isScanning = false;
+        _matchedUser = null;
+        _statusMessage = 'Lỗi chọn ảnh: $e';
+      });
+      return;
+    }
     if (picked == null) return;
 
     setState(() {
@@ -39,12 +62,23 @@ class _FaceScanScreenState extends State<FaceScanScreen> {
 
     try {
       // 1. Trích xuất vector từ khuôn mặt vừa quét
-      final result = await _aiService.extractFaceVector(
-        File(picked.path),
-        requireStraightFace: false,
-      );
+      final ({List<double>? vector, String? error}) result;
+      try {
+        result = await _aiService.extractFaceVector(
+          File(picked.path),
+          requireStraightFace: false,
+        );
+      } catch (e) {
+        if (!mounted) return;
+        setState(() {
+          _isScanning = false;
+          _statusMessage = 'Lỗi xử lý AI khuôn mặt: $e';
+        });
+        return;
+      }
 
       if (result.error != null || result.vector == null) {
+        if (!mounted) return;
         setState(() {
           _isScanning = false;
           _statusMessage = result.error;

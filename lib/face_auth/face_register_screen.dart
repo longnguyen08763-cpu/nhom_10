@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:image_picker/image_picker.dart';
 
@@ -27,13 +28,26 @@ class _FaceRegisterScreenState extends State<FaceRegisterScreen> {
   bool _isLoading = false;
 
   Future<void> _pickImage(ImageSource source) async {
-    final picked = await _picker.pickImage(
-      source: source,
-      preferredCameraDevice: CameraDevice.front,
-      imageQuality: 85,
-    );
-    if (picked != null) {
-      setState(() => _selectedImage = File(picked.path));
+    try {
+      final picked = await _picker.pickImage(
+        source: source,
+        preferredCameraDevice: CameraDevice.front,
+        maxWidth: 1600,
+        maxHeight: 1600,
+        imageQuality: 85,
+      );
+      if (picked != null && mounted) {
+        setState(() => _selectedImage = File(picked.path));
+      }
+    } on PlatformException catch (e) {
+      if (!mounted) return;
+      _showMsg(
+        'Không thể truy cập ${source == ImageSource.camera ? 'camera' : 'thư viện ảnh'}: ${e.message ?? e.code}',
+        isError: true,
+      );
+    } catch (e) {
+      if (!mounted) return;
+      _showMsg('Lỗi chọn ảnh: $e', isError: true);
     }
   }
 
@@ -48,10 +62,18 @@ class _FaceRegisterScreenState extends State<FaceRegisterScreen> {
 
     try {
       // 1. Trích xuất vector khuôn mặt bằng AI
-      final result = await _aiService.extractFaceVector(_selectedImage!);
+      final ({List<double>? vector, String? error}) result;
+      try {
+        result = await _aiService.extractFaceVector(_selectedImage!);
+      } catch (e) {
+        if (!mounted) return;
+        _showMsg('Lỗi xử lý AI khuôn mặt: $e', isError: true);
+        return;
+      }
+
       if (result.error != null || result.vector == null) {
+        if (!mounted) return;
         _showMsg(result.error ?? 'Lỗi xử lý khuôn mặt', isError: true);
-        setState(() => _isLoading = false);
         return;
       }
 
@@ -67,6 +89,7 @@ class _FaceRegisterScreenState extends State<FaceRegisterScreen> {
       _showMsg('Đăng ký khuôn mặt lên Server thành công!');
       Navigator.pop(context);
     } catch (e) {
+      if (!mounted) return;
       _showMsg('Lỗi kết nối Server: $e', isError: true);
     } finally {
       if (mounted) setState(() => _isLoading = false);
