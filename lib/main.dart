@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'face_auth/face_register_screen.dart';
 import 'face_auth/face_scan_screen.dart';
+import 'screens/barcode_scanner_screen.dart';
 import 'screens/text_recognition_screen.dart';
 import 'screens/voice_to_text_screen.dart';
 
@@ -71,6 +72,15 @@ class HomeMenuScreen extends StatelessWidget {
             icon: Icons.document_scanner_rounded,
             color: const Color(0xFF1A73E8),
             page: const TextRecognitionScreen(),
+          ),
+          const SizedBox(height: 12),
+          _buildMenuCard(
+            context: context,
+            title: 'Quét mã vạch & QR',
+            subtitle: 'Nhận diện mã vạch, QR Code trực tiếp & từ ảnh',
+            icon: Icons.qr_code_scanner_rounded,
+            color: const Color(0xFFF29900),
+            page: const BarcodeScannerScreen(),
           ),
           const SizedBox(height: 12),
           _buildMenuCard(

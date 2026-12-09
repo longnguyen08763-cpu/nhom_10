@@ -16,15 +16,21 @@ class FaceUserModel {
   });
 
   factory FaceUserModel.fromFirestore(DocumentSnapshot doc) {
-    final data = doc.data() as Map<String, dynamic>;
+    final data = (doc.data() as Map<String, dynamic>?) ?? const {};
+    final rawVector = data['vector'];
+    final parsedVector = rawVector is List
+        ? rawVector
+              .whereType<num>()
+              .map((e) => e.toDouble())
+              .toList(growable: false)
+        : const <double>[];
+
     return FaceUserModel(
       id: doc.id,
-      fullName: data['fullName'] ?? '',
-      dob: data['dob'] ?? '',
-      studentId: data['studentId'] ?? '',
-      vector: List<double>.from(
-        (data['vector'] as List).map((e) => (e as num).toDouble()),
-      ),
+      fullName: data['fullName']?.toString() ?? '',
+      dob: data['dob']?.toString() ?? '',
+      studentId: data['studentId']?.toString() ?? '',
+      vector: parsedVector,
     );
   }
 }
@@ -50,11 +56,12 @@ class FirebaseFaceRepo {
     });
   }
 
-  /// Tải toàn bộ danh sách khuôn mặt từ Server về để đối chiếu
+  /// Tải toàn bộ danh sách khuôn mặt hợp lệ từ Server về để đối chiếu
   Future<List<FaceUserModel>> getAllUsers() async {
     final snapshot = await _usersRef.get();
     return snapshot.docs
         .map((doc) => FaceUserModel.fromFirestore(doc))
+        .where((user) => user.vector.isNotEmpty)
         .toList();
   }
 

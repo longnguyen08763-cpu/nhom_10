@@ -30,7 +30,7 @@
             android:value="2" />
         <meta-data
             android:name="com.google.mlkit.vision.DEPENDENCIES"
-            android:value="ocr,face" />
+            android:value="ocr,face,barcode" />
     </application>
     <queries>
         <intent>
