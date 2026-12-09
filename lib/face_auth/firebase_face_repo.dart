@@ -36,9 +36,8 @@ class FaceUserModel {
 }
 
 class FirebaseFaceRepo {
-  final CollectionReference _usersRef = FirebaseFirestore.instance.collection(
-    'users',
-  );
+  CollectionReference get _usersRef =>
+      FirebaseFirestore.instance.collection('users');
 
   /// Đẩy hồ sơ + vector khuôn mặt lên Server
   Future<void> registerUser({

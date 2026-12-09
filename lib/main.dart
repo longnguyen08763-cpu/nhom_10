@@ -3,18 +3,32 @@ import 'package:material_ui/material_ui.dart';
 
 import 'face_auth/face_register_screen.dart';
 import 'face_auth/face_scan_screen.dart';
+import 'firebase_options.dart';
 import 'screens/barcode_scanner_screen.dart';
 import 'screens/text_recognition_screen.dart';
 import 'screens/voice_to_text_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp();
-  runApp(const Nhom10App());
+  String? firebaseInitError;
+  try {
+    final options = DefaultFirebaseOptions.currentPlatformOrNull;
+    if (options != null) {
+      await Firebase.initializeApp(options: options);
+    } else {
+      await Firebase.initializeApp();
+    }
+  } catch (e, stackTrace) {
+    firebaseInitError = e.toString();
+    debugPrint('Firebase initialization failed: $e\n$stackTrace');
+  }
+  runApp(Nhom10App(firebaseInitError: firebaseInitError));
 }
 
 class Nhom10App extends StatelessWidget {
-  const Nhom10App({super.key});
+  const Nhom10App({super.key, this.firebaseInitError});
+
+  final String? firebaseInitError;
 
   @override
   Widget build(BuildContext context) {
@@ -25,13 +39,15 @@ class Nhom10App extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF1A73E8)),
         useMaterial3: true,
       ),
-      home: const HomeMenuScreen(),
+      home: HomeMenuScreen(firebaseInitError: firebaseInitError),
     );
   }
 }
 
 class HomeMenuScreen extends StatelessWidget {
-  const HomeMenuScreen({super.key});
+  const HomeMenuScreen({super.key, this.firebaseInitError});
+
+  final String? firebaseInitError;
 
   @override
   Widget build(BuildContext context) {
@@ -47,6 +63,21 @@ class HomeMenuScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          if (firebaseInitError != null) ...[
+            Container(
+              padding: const EdgeInsets.all(12),
+              margin: const EdgeInsets.only(bottom: 12),
+              decoration: BoxDecoration(
+                color: Colors.red.shade50,
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: Colors.red.shade200),
+              ),
+              child: Text(
+                'Không thể khởi tạo Firebase: $firebaseInitError',
+                style: TextStyle(color: Colors.red.shade900, fontSize: 13),
+              ),
+            ),
+          ],
           _buildMenuCard(
             context: context,
             title: 'Đăng ký khuôn mặt (Server)',
