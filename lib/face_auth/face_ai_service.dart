@@ -186,11 +186,7 @@ class FaceAIService {
       }
     }
 
-    return (
-      image: bestFallback!.image,
-      face: bestFallback!.face,
-      error: null,
-    );
+    return (image: bestFallback!.image, face: bestFallback!.face, error: null);
   }
 
   img.Image _stripExifAndResize(img.Image image) {

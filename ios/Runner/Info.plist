@@ -4,6 +4,8 @@
 <dict>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Ứng dụng cần quyền Micro để thu âm giọng nói</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Ứng dụng cần quyền vị trí để xác định tọa độ hiện tại và chỉ đường trên bản đồ</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
 	<string>Ứng dụng cần quyền nhận diện giọng nói để chuyển thành văn bản</string>
 	<key>CADisableMinimumFrameDurationOnPhone</key>

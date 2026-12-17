@@ -13,6 +13,9 @@
 		A1B2C3D4E5F60718293A4B5C /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60718293A4B5D /* GoogleService-Info.plist */; };
 		A1B2C3D4E5F60718293A4B5E /* GoogleMVFaceDetectorResources.bundle in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60718293A4B5F /* GoogleMVFaceDetectorResources.bundle */; };
 		A1B2C3D4E5F60718293A4B60 /* LatinOCRResources.bundle in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60718293A4B61 /* LatinOCRResources.bundle */; };
+		A1B2C3D4E5F60718293A4B63 /* MLKitSegmentationSelfieResources.bundle in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60718293A4B64 /* MLKitSegmentationSelfieResources.bundle */; };
+		A1B2C3D4E5F60718293A4B65 /* MLKitSegmentationCommonResources.bundle in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60718293A4B66 /* MLKitSegmentationCommonResources.bundle */; };
+		A1B2C3D4E5F60718293A4B67 /* MLKitXenoResources.bundle in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60718293A4B68 /* MLKitXenoResources.bundle */; };
 		74858FAF1ED2DC5600515810 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74858FAE1ED2DC5600515810 /* AppDelegate.swift */; };
 		7884E8682EC3CC0700C636F2 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7884E8672EC3CC0400C636F2 /* SceneDelegate.swift */; };
 		78A318202AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage in Frameworks */ = {isa = PBXBuildFile; productRef = 78A3181F2AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage */; };
@@ -65,6 +68,9 @@
 		A1B2C3D4E5F60718293A4B5D /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		A1B2C3D4E5F60718293A4B5F /* GoogleMVFaceDetectorResources.bundle */ = {isa = PBXFileReference; lastKnownFileType = wrapper.cfbundle; path = GoogleMVFaceDetectorResources.bundle; sourceTree = "<group>"; };
 		A1B2C3D4E5F60718293A4B61 /* LatinOCRResources.bundle */ = {isa = PBXFileReference; lastKnownFileType = wrapper.cfbundle; path = LatinOCRResources.bundle; sourceTree = "<group>"; };
+		A1B2C3D4E5F60718293A4B64 /* MLKitSegmentationSelfieResources.bundle */ = {isa = PBXFileReference; lastKnownFileType = wrapper.cfbundle; path = MLKitSegmentationSelfieResources.bundle; sourceTree = "<group>"; };
+		A1B2C3D4E5F60718293A4B66 /* MLKitSegmentationCommonResources.bundle */ = {isa = PBXFileReference; lastKnownFileType = wrapper.cfbundle; path = MLKitSegmentationCommonResources.bundle; sourceTree = "<group>"; };
+		A1B2C3D4E5F60718293A4B68 /* MLKitXenoResources.bundle */ = {isa = PBXFileReference; lastKnownFileType = wrapper.cfbundle; path = MLKitXenoResources.bundle; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -92,6 +98,9 @@
 			children = (
 				A1B2C3D4E5F60718293A4B5F /* GoogleMVFaceDetectorResources.bundle */,
 				A1B2C3D4E5F60718293A4B61 /* LatinOCRResources.bundle */,
+				A1B2C3D4E5F60718293A4B64 /* MLKitSegmentationSelfieResources.bundle */,
+				A1B2C3D4E5F60718293A4B66 /* MLKitSegmentationCommonResources.bundle */,
+				A1B2C3D4E5F60718293A4B68 /* MLKitXenoResources.bundle */,
 			);
 			path = mlkit_bundles;
 			sourceTree = "<group>";
@@ -249,6 +258,9 @@
 				A1B2C3D4E5F60718293A4B5C /* GoogleService-Info.plist in Resources */,
 				A1B2C3D4E5F60718293A4B5E /* GoogleMVFaceDetectorResources.bundle in Resources */,
 				A1B2C3D4E5F60718293A4B60 /* LatinOCRResources.bundle in Resources */,
+				A1B2C3D4E5F60718293A4B63 /* MLKitSegmentationSelfieResources.bundle in Resources */,
+				A1B2C3D4E5F60718293A4B65 /* MLKitSegmentationCommonResources.bundle in Resources */,
+				A1B2C3D4E5F60718293A4B67 /* MLKitXenoResources.bundle in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
