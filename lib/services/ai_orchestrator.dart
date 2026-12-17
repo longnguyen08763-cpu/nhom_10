@@ -1,5 +1,6 @@
 import 'package:google_generative_ai/google_generative_ai.dart';
 
+import '../config/app_config.dart';
 import 'local_profile_service.dart';
 
 enum AppActionType {
@@ -107,7 +108,7 @@ class AiOrchestrator {
     ];
 
     _model = GenerativeModel(
-      model: 'gemini-3.5-flash-lite',
+      model: AppConfig.geminiModel,
       apiKey: apiKey,
       tools: tools,
     );

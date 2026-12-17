@@ -6,6 +6,11 @@ class AppConfig {
     'GEMINI_API_KEY',
   );
 
+  static const String geminiModel = String.fromEnvironment(
+    'GEMINI_MODEL',
+    defaultValue: 'gemini-3.5-flash-lite',
+  );
+
   static bool isValidGeminiKey(String? key) {
     final trimmed = key?.trim() ?? '';
     return trimmed.isNotEmpty &&

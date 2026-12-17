@@ -82,7 +82,7 @@ class _TranslateScreenState extends State<TranslateScreen> {
     });
 
     try {
-      final model = GenerativeModel(model: 'gemini-2.5-flash', apiKey: key);
+      final model = GenerativeModel(model: AppConfig.geminiModel, apiKey: key);
       final sourceInstruction = _sourceLang == 'Tự động nhận diện'
           ? 'tự động nhận diện ngôn ngữ nguồn'
           : 'từ $_sourceLang';
